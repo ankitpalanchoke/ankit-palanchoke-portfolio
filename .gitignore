@@ -1,0 +1,14 @@
+# OS junk
+[Tt]humbs.db
+*.DS_Store
+
+# Node / NPM
+node_modules/
+dist/
+build/
+.env
+
+# Editor directories
+.idea/
+.vscode/
+*.swp

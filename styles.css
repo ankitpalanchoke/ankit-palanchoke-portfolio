@@ -1,0 +1,1031 @@
+/* ==========================================================================
+   ANKITPALANCHOKE PORTFOLIO - STYLES
+   Inspired by whyson.com (layout) and landonorris.com (animations)
+   ========================================================================== */
+
+/* CSS Variables */
+:root {
+    --color-bg: #FFFFFF;
+    --color-text: #000000;
+    --color-text-muted: rgba(0, 0, 0, 0.5);
+    --color-accent: #000000;
+    --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --transition-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    overflow-x: hidden;
+    height: 100%;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+    overflow-x: hidden;
+    cursor: default;
+    height: 100%;
+}
+
+/* Selection */
+::selection {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+/* ==========================================================================
+   BACKGROUND PARTICLES
+   ========================================================================== */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#curved-lines {
+    display: none;
+}
+
+/* ==========================================================================
+   PHYSICS CANVAS
+   ========================================================================== */
+#physics-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ... (Menu styles) ... */
+
+/* ==========================================================================
+   MAIN CONTENT
+   ========================================================================== */
+#main-content {
+    position: relative;
+    z-index: 2;
+}
+
+.page-section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   FIXED NAME CONTAINER (Global)
+   ========================================================================== */
+#fixed-name-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* Start centered */
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    pointer-events: none;
+    /* Allow clicks to pass through */
+    transform-origin: center center;
+}
+
+.name-part {
+    display: inline-block;
+    font-size: clamp(2rem, 8vw, 6rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    text-transform: lowercase;
+    will-change: transform, opacity;
+}
+
+.name-part.left {
+    margin-right: 0.2rem;
+}
+
+.name-part.right {
+    margin-left: 0.2rem;
+}
+
+
+/* ==========================================================================
+   SECTION TITLE (Music Videos, etc.)
+   ========================================================================== */
+.section-title {
+    position: relative;
+    /* Changed from absolute to flow naturally */
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    font-weight: 400;
+    /* Lighter weight */
+    letter-spacing: 0.3em;
+    text-transform: lowercase;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   WORK CATEGORIES (VIDEO WORK PAGE)
+   ========================================================================== */
+.work-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: 600px;
+    padding: 0 2rem;
+    margin-top: 2rem;
+}
+
+.work-category {
+    display: block;
+    text-decoration: none;
+    color: var(--color-text);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 1.5rem 2rem;
+    transition: all 0.4s var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.work-category::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: var(--color-text);
+    transition: width 0.4s var(--transition-smooth);
+    z-index: -1;
+}
+
+.work-category:hover::before {
+    width: 100%;
+}
+
+.work-category:hover {
+    color: var(--color-bg);
+    border-color: var(--color-text);
+}
+
+.category-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.category-number {
+    font-size: 0.75rem;
+    font-weight: 500;
+    opacity: 0.5;
+    letter-spacing: 0.1em;
+}
+
+.category-title {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    flex: 1;
+    margin: 0;
+}
+
+.category-arrow {
+    font-size: 1.5rem;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+}
+
+.work-category:hover .category-arrow {
+    transform: translateX(10px);
+}
+
+/* ==========================================================================
+   ABOUT SECTION
+   ========================================================================== */
+.about-content {
+    text-align: center;
+    max-width: 600px;
+    padding: 0 2rem;
+}
+
+.about-content .section-title {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-bottom: 2rem;
+}
+
+.about-text {
+    margin-bottom: 2rem;
+}
+
+.about-intro {
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    font-weight: 300;
+    /* Lighter weight */
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    /* Increased line height */
+    letter-spacing: -0.01em;
+}
+
+.about-description {
+    font-size: 1.1rem;
+    /* Slightly larger */
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+/* ... */
+
+.contact-email {
+    display: inline-block;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    /* Larger */
+    font-weight: 300;
+    /* Lighter */
+    color: var(--color-text);
+    text-decoration: none;
+    position: relative;
+    margin-bottom: 2rem;
+    letter-spacing: -0.03em;
+}
+
+.contact-email::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--color-text);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.contact-email:hover::after {
+    transform: scaleX(1);
+}
+
+.contact-socials {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.social-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--color-text);
+}
+
+.contact-cta {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+/* ==========================================================================
+   CATEGORY DETAIL PAGES
+   ========================================================================== */
+.category-page {
+    display: none;
+}
+
+.category-page[data-active="true"] {
+    display: flex;
+}
+
+.category-gallery {
+    width: 100%;
+    max-width: 1200px;
+    padding: 6rem 2rem 2rem;
+}
+
+.page-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+    text-transform: lowercase;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    aspect-ratio: 16 / 9;
+    background: var(--color-text);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   VIDEO FRAMES (MUSIC VIDEOS PAGE)
+   ========================================================================== */
+.frames-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.video-frame {
+    position: absolute;
+    width: clamp(150px, 25vw, 350px);
+    aspect-ratio: 1 / 1;
+    background: var(--color-text);
+    cursor: pointer;
+    pointer-events: all;
+    transition: transform 0.4s var(--transition-smooth),
+        box-shadow 0.4s var(--transition-smooth);
+    overflow: hidden;
+}
+
+/* No rounded corners - square edges as requested */
+.video-frame {
+    border-radius: 0;
+}
+
+.video-frame:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.video-frame--left {
+    left: 8%;
+    top: 35%;
+    transform: rotate(-5deg);
+}
+
+.video-frame--left:hover {
+    transform: rotate(-5deg) scale(1.05);
+}
+
+.video-frame--right {
+    right: 8%;
+    bottom: 25%;
+    transform: rotate(3deg);
+}
+
+.video-frame--right:hover {
+    transform: rotate(3deg) scale(1.05);
+}
+
+.frame-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-bg);
+    padding: 1rem;
+}
+
+.frame-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+}
+
+.frame-preview {
+    width: 60%;
+    height: 60%;
+    background: rgba(255, 255, 255, 0.1);
+    margin-top: 1rem;
+}
+
+/* ==========================================================================
+   PROJECT DETAIL PAGE
+   ========================================================================== */
+.project-page {
+    display: none;
+}
+
+.project-page[data-active="true"] {
+    display: flex;
+}
+
+.back-btn {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    background: transparent;
+    border: 2px solid var(--color-text);
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.3s var(--transition-smooth);
+}
+
+.back-btn:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+}
+
+.project-3d-space {
+    width: 80%;
+    height: 60%;
+    position: relative;
+    perspective: 1000px;
+}
+
+/* 3D Gallery items */
+.project-item {
+    position: absolute;
+    width: 200px;
+    aspect-ratio: 1 / 1;
+    background: var(--color-text);
+    transition: transform 0.5s var(--transition-smooth);
+    cursor: pointer;
+}
+
+.project-item:hover {
+    transform: translateZ(50px) scale(1.1);
+}
+
+/* ==========================================================================
+   SCROLL INDICATOR
+   ========================================================================== */
+#scroll-indicator {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 100;
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+
+.scroll-text {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--color-text-muted);
+}
+
+.scroll-arrow {
+    width: 20px;
+    height: 20px;
+}
+
+.scroll-arrow svg {
+    width: 100%;
+    height: 100%;
+    stroke: var(--color-text-muted);
+}
+
+@keyframes scrollBounce {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(8px);
+        opacity: 0.5;
+    }
+}
+
+/* Hide scroll indicator when not on first page */
+body.scrolled #scroll-indicator {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   PHYSICS PHOTOS (Floating images on mouse move)
+   ========================================================================== */
+.physics-photo {
+    position: absolute;
+    aspect-ratio: 1 / 1;
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    /* Square edges - no border-radius */
+    border-radius: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 768px) {
+    #menu-btn {
+        top: 1rem;
+        right: 1rem;
+    }
+
+    .menu-link {
+        font-size: clamp(2rem, 12vw, 4rem);
+    }
+
+    .video-frame {
+        width: clamp(120px, 35vw, 200px);
+    }
+
+    .video-frame--left {
+        left: 5%;
+        top: 25%;
+    }
+
+    .video-frame--right {
+        right: 5%;
+        bottom: 20%;
+    }
+
+    #scroll-indicator {
+        bottom: 1rem;
+    }
+
+    .scroll-text {
+        font-size: 0.625rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #main-name,
+    .secondary-name {
+        font-size: clamp(1.5rem, 15vw, 3rem);
+    }
+
+    .section-title {
+        font-size: 0.75rem;
+    }
+}
+
+/* ==========================================================================
+   ANIMATIONS - GSAP will enhance these
+   ========================================================================== */
+
+/* Initial load animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.8s var(--transition-smooth) forwards;
+}
+
+/* Page transition */
+.page-transition-enter {
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.page-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s var(--transition-smooth);
+}
+
+/* ==========================================================================
+   CUSTOM CURSOR
+   ========================================================================== */
+#cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    mix-blend-mode: difference;
+}
+
+.cursor-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.cursor-ring {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+/* Cursor hover states */
+body.cursor-hover .cursor-dot {
+    transform: translate(-50%, -50%) scale(2);
+}
+
+body.cursor-hover .cursor-ring {
+    width: 60px;
+    height: 60px;
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+body.cursor-active .cursor-dot {
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+body.cursor-active .cursor-ring {
+    width: 30px;
+    height: 30px;
+}
+
+/* Hide default cursor */
+body {
+    cursor: none;
+}
+
+body * {
+    cursor: none;
+}
+
+/* ==========================================================================
+   LOADING SCREEN
+   ========================================================================== */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--color-bg);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.loader-text {
+    font-size: clamp(2rem, 6vw, 5rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    text-transform: lowercase;
+    display: flex;
+    overflow: hidden;
+}
+
+.loader-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100%);
+    animation: charReveal 0.6s ease forwards;
+}
+
+@keyframes charReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loader-progress {
+    width: 200px;
+    height: 2px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.loader-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--color-text);
+    transition: width 0.1s ease;
+}
+
+/* ==========================================================================
+   ENHANCED HOVER EFFECTS
+   ========================================================================== */
+
+/* Video frame magnetic effect */
+.video-frame {
+    transition: transform 0.4s var(--transition-smooth),
+        box-shadow 0.4s var(--transition-smooth),
+        filter 0.4s ease;
+}
+
+.video-frame:hover {
+    filter: brightness(1.1);
+}
+
+.video-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            rgba(255, 255, 255, 0.1) 0%,
+            transparent 50%,
+            rgba(0, 0, 0, 0.1) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.video-frame:hover::before {
+    opacity: 1;
+}
+
+/* Menu link enhanced effect */
+.menu-link {
+    position: relative;
+    transition: letter-spacing 0.3s var(--transition-smooth),
+        transform 0.3s ease;
+}
+
+.menu-link::before {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--color-text);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s var(--transition-smooth);
+}
+
+.menu-link:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Name hover glow effect */
+#main-name {
+    position: relative;
+}
+
+#main-name::after {
+    content: attr(data-english);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(0, 0, 0, 0.05),
+            transparent);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shimmer 3s infinite;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#main-name:hover::after {
+    opacity: 1;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ==========================================================================
+   SMOOTH SCROLL SNAP ENHANCEMENT
+   ========================================================================== */
+.page-section {
+    opacity: 1;
+    transition: opacity 0.6s ease;
+}
+
+/* Stagger animation for child elements */
+.page-section>* {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.page-section.in-view>* {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.page-section.in-view>*:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.page-section.in-view>*:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.page-section.in-view>*:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.page-section.in-view>*:nth-child(4) {
+    transition-delay: 0.4s;
+}
+
+/* ==========================================================================
+   MOBILE: SHOW DEFAULT CURSOR
+   ========================================================================== */
+@media (hover: none),
+(pointer: coarse) {
+    #cursor {
+        display: none;
+    }
+
+    body,
+    body * {
+        cursor: auto;
+    }
+}
+
+/* FORCE MENU VISIBILITY & OVERLAY */
+#menu-btn {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    mix-blend-mode: difference;
+    pointer-events: auto;
+}
+
+.menu-icon {
+    width: 30px;
+    height: 2px;
+    background: #fff;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.menu-icon::before,
+.menu-icon::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    background: #fff;
+    left: 0;
+    transition: all 0.3s ease;
+}
+
+.menu-icon::before {
+    top: -8px;
+}
+
+.menu-icon::after {
+    top: 8px;
+}
+
+#menu-btn:hover .menu-icon {
+    transform: rotate(180deg);
+}
+
+#menu-btn:hover .menu-icon::before {
+    top: 0;
+    transform: rotate(90deg);
+}
+
+#menu-btn:hover .menu-icon::after {
+    top: 0;
+    transform: rotate(90deg);
+}
+
+#menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--color-bg);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#menu-close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-size: 2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text);
+}
+
+.menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+}
+
+.menu-link {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 300;
+    text-decoration: none;
+    color: var(--color-text);
+    text-transform: lowercase;
+    transition: color 0.3s ease;
+}
+
+.menu-link:hover {
+    font-style: italic;
+    letter-spacing: 0.05em;
+}
